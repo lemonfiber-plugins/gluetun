@@ -58,9 +58,9 @@ one_of        = [
 [[service]]
 id            = "gluetun-adapter"
 name          = "Gluetun adapter"
-image         = "ghcr.io/lemonfiber/gluetun-adapter"
-digest        = "sha256:3acf501d71e8ef6295500293a4676e32e616071e5c406e99fb1466918936035d"
-tag           = "main-425e249c01f2"
+image         = "ghcr.io/lemonfiber-plugins/gluetun"
+digest        = "sha256:7c215ef6e1f522f3abd834241742fef834f1c6cbb79fcb04c0e491393ff0ec8f"
+tag           = "main-3c57bc619cca"
 criticality   = "important"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's network.egress-guard contract by asking Gluetun's control server, beside it, with the key lemonfiber minted for it, and writes the role file that holds that server to the key."
