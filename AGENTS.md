@@ -1,4 +1,4 @@
-# AGENTS.md — plugin-gluetun
+# AGENTS.md — lemonfiber-plugins/gluetun
 
 > **Start at the roadmap and board on [lemonfiber.app](https://lemonfiber.app),
 > rendered from the report of where every unreleased version stands. Then the
