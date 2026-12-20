@@ -29,7 +29,6 @@ config_path = "/gluetun/auth"
 [service.env]
 HEALTH_SERVER_ADDRESS   = ":9999"
 VPN_TYPE                = { setting = "gluetun:vpn-type", default = "wireguard", recorded_with = "wireguard", one_of = ["wireguard", "openvpn"] }
-SERVER_COUNTRIES        = { setting = "gluetun:countries", default = "Netherlands" }
 VPN_PORT_FORWARDING     = { setting = "gluetun:port-forwarding", default = "off", one_of = ["off", { values = ["on"], needs = { "gluetun:provider" = ["perfect privacy", "private internet access", "privatevpn", "protonvpn"] } }] }
 PORT_FORWARD_ONLY       = { setting = "gluetun:port-forwarding", default = "off", needs = { "gluetun:provider" = ["private internet access", "protonvpn"] } }
 WIREGUARD_ADDRESSES     = { setting = "gluetun:addresses", default = "", recorded_with = "10.64.0.2/32", needs = { "gluetun:vpn-type" = ["wireguard"] } }
@@ -53,6 +52,15 @@ one_of        = [
         "private internet access", "privatevpn", "purevpn", "slickvpn", "torguard", "vyprvpn",
     ], needs = { "gluetun:vpn-type" = ["openvpn"] } },
 ]
+
+[service.env.SERVER_COUNTRIES]
+setting = "gluetun:countries"
+default = "Netherlands"
+needs   = { "gluetun:provider" = [
+    "fastestvpn", "ivpn", "mullvad", "nordvpn", "protonvpn", "surfshark", "windscribe", "airvpn",
+    "expressvpn", "giganews", "hidemyass", "ipvanish", "perfect privacy", "privado",
+    "private internet access", "privatevpn", "purevpn", "slickvpn", "torguard", "vyprvpn",
+] }
 
 
 [[service]]
