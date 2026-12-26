@@ -143,6 +143,7 @@ impl Gluetun {
                 .unwrap_or_default(),
             body: None,
             pinned: None,
+            deadline: None,
         }
     }
 
@@ -155,6 +156,7 @@ impl Gluetun {
             headers: Vec::new(),
             body: None,
             pinned: None,
+            deadline: None,
         };
         Ok(self.health.send(&asked).await?.status == HEALTHY)
     }
