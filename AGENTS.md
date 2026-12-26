@@ -52,6 +52,12 @@ says how the catalogue pins this repository and how lemonfiber carries it.
   key it is asked with; whether it is up is read over `network.egress-guard`. Its
   health server listens on `:9999` (`HEALTH_SERVER_ADDRESS`) so the adapter can ask
   it.
+- **The hosts Gluetun checks its tunnel against are stood in for when recorded**
+  (`ARCH-R950`). Gluetun dials `cloudflare.com` and `github.com` through its tunnel as
+  soon as the tunnel is set up. `stand_ins` gives both an address in the recording, so
+  Gluetun asks no resolver for them; the connection goes into the tunnel, which leads
+  nowhere, and the check fails as it does against a provider that does not answer.
+  An install writes nothing from `stand_ins`.
 - **Its settings name the values Gluetun accepts** (`ARCH-R348`, ADR-0055). The VPN
   type is `wireguard` or `openvpn`; each provider is offered only over the type Gluetun
   runs it over with no more than a key, an address, a username and a password; port

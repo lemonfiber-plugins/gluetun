@@ -25,6 +25,8 @@ asks_for    = "Dials the tunnel everything torrent-shaped is routed through, and
 shape       = "egress-guard"
 replaces    = "gluetun"
 config_path = "/gluetun/auth"
+stand_ins   = { "cloudflare.com" = "stand-ins/cloudflare.com.json", "github.com" = "stand-ins/github.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 
 [service.env]
 HEALTH_SERVER_ADDRESS   = ":9999"

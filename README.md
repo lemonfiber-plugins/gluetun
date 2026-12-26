@@ -23,6 +23,7 @@ directory. The catalogue's pin moves by a reviewed pull request.
 | --- | --- |
 | `plugin.toml` | The part's manifest |
 | `recordings/gluetun/` | The responses its claims are proved against |
+| `stand-ins/` | What stands in, while recording, for the two hosts Gluetun checks its tunnel against |
 | `Cargo.toml`, `src/` | The adapter, built on `lemonfiber-adapter-kit` |
 | `Dockerfile` | The adapter's image |
 | `conformance/` | One recording per case of `network.egress-guard@1`, answered by the adapter in front of the pinned Gluetun |
