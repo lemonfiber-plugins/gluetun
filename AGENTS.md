@@ -46,7 +46,9 @@ says how the catalogue pins this repository and how lemonfiber carries it.
   VPN type, the provider, the endpoint, its key, the addresses, the private and
   pre-shared keys and the OpenVPN username and password each declare `recorded_with`:
   `wireguard`, a documentation address, `custom`, or a value minted for the run. A
-  setting without one is not written when recorded.
+  setting without one holds its default when recorded, and a setting or secret whose
+  `needs` those leave unmet is not written: recorded over WireGuard, Gluetun is given no
+  OpenVPN sign-in and no pre-shared key.
   The tunnel never comes up when recorded, so Gluetun's health is that its control
   server's port answers, which it does whether or not the tunnel is up and whatever
   key it is asked with; whether it is up is read over `network.egress-guard`. Its
