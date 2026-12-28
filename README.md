@@ -17,6 +17,13 @@ and its image is published from every commit on `main` and from the release
 train's tag. The manifest runs that adapter beside Gluetun, sharing Gluetun's configuration
 directory. The catalogue's pin moves by a reviewed pull request.
 
+## Your own WireGuard server
+
+`gluetun:provider` set to `custom` takes a WireGuard server of your own, whose
+settings are `gluetun:endpoint-ip`, `gluetun:endpoint-port` and `gluetun:endpoint-key`.
+The server is given as an IP address: a name is not resolved.
+A server that also asks for a preshared key is not supported.
+
 ## What is here
 
 | Path | What it is |
