@@ -30,7 +30,7 @@ A server that also asks for a preshared key is not supported.
 | --- | --- |
 | `plugin.toml` | The part's manifest |
 | `recordings/gluetun/` | The responses its claims are proved against |
-| `stand-ins/` | What stands in, while recording, for the two hosts Gluetun checks its tunnel against |
+| `stand-ins/` | What stands in, while recording, for the hosts Gluetun reaches through its tunnel |
 | `Cargo.toml`, `src/` | The adapter, built on `lemonfiber-adapter-kit` |
 | `Dockerfile` | The adapter's image |
 | `conformance/` | One recording per case of `network.egress-guard@1`, answered by the adapter in front of the pinned Gluetun |
