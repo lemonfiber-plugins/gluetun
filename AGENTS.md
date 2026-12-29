@@ -55,10 +55,12 @@ says how the catalogue pins this repository and how lemonfiber carries it.
   health server listens on `:9999` (`HEALTH_SERVER_ADDRESS`) so the adapter can ask
   it.
 - **The hosts Gluetun checks its tunnel against are stood in for when recorded**
-  (`ARCH-R950`). Gluetun dials `cloudflare.com` and `github.com` through its tunnel as
-  soon as the tunnel is set up. `stand_ins` gives both an address in the recording, so
-  Gluetun asks no resolver for them; the connection goes into the tunnel, which leads
-  nowhere, and the check fails as it does against a provider that does not answer.
+  (`ARCH-R950`), and so is the host its DNS block lists come from. As soon as the tunnel
+  is set up, Gluetun asks `raw.githubusercontent.com` for those lists and then dials
+  `cloudflare.com` and `github.com`, all through the tunnel. `stand_ins` gives each an
+  address in the recording, so Gluetun asks no resolver for them, which would reach
+  `1.1.1.1` and `1.0.0.1`; the connections go into the tunnel, which leads nowhere, and
+  the lists and the check fail as they do against a provider that does not answer.
   An install writes nothing from `stand_ins`.
 - **Its settings name the values Gluetun accepts** (`ARCH-R348`, ADR-0055). The VPN
   type is `wireguard` or `openvpn`; each provider is offered only over the type Gluetun
