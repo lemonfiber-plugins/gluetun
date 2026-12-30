@@ -17,6 +17,13 @@ and its image is published from every commit on `main` and from the release
 train's tag. The manifest runs that adapter beside Gluetun, sharing Gluetun's configuration
 directory. The catalogue's pin moves by a reviewed pull request.
 
+## Closed from its first moment
+
+The manifest names `/iptables/post-rules.txt` as the file Gluetun runs after its own
+rules. lemonfiber writes it and starts Gluetun's network closed: until those rules
+have run, no packet from that network lives beyond this machine, whatever else runs
+in it.
+
 ## Your own WireGuard server
 
 `gluetun:provider` set to `custom` takes a WireGuard server of your own, whose
