@@ -24,6 +24,12 @@ rules. lemonfiber writes it and starts Gluetun's network closed: until those rul
 have run, no packet from that network lives beyond this machine, whatever else runs
 in it.
 
+This machine itself can be reached from there meanwhile. Where a resolver runs on it,
+such as Pi-hole, a container you put in that network yourself can have names asked
+through it, outside the VPN, for as long as the guard is starting. The services
+lemonfiber runs in there start only after the guard has closed the network, so none of
+them asks it anything; start a container of your own only once the guard is healthy.
+
 ## Your own WireGuard server
 
 `gluetun:provider` set to `custom` takes a WireGuard server of your own, whose
