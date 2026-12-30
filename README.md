@@ -30,6 +30,11 @@ through it, outside the VPN, for as long as the guard is starting. The services
 lemonfiber runs in there start only after the guard has closed the network, so none of
 them asks it anything; start a container of your own only once the guard is healthy.
 
+Once those rules have run, Docker's own resolver is refused in that network, so no name
+is asked outside the VPN. The names of the stack's own services, such as `sonarr`, are
+known to that resolver alone: a container you put in that network yourself cannot reach
+them by name. No setting changes that.
+
 ## Your own WireGuard server
 
 `gluetun:provider` set to `custom` takes a WireGuard server of your own, whose
