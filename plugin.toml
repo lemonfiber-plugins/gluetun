@@ -22,6 +22,7 @@ criticality = "critical"
 memory_mib  = 50
 reaches     = "your VPN provider's servers"
 asks_for    = "Dials the tunnel everything torrent-shaped is routed through, and asks the provider for a forwarded port where you asked for one."
+# It sets the firewall and the tunnel of its network, which Docker lets only root do.
 shape       = "egress-guard"
 last_rules  = "/iptables/post-rules.txt"
 replaces    = "gluetun"
