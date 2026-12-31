@@ -55,7 +55,7 @@ fn the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it() {
         unsaid(
             &root(),
             "gluetun-adapter",
-            &gluetun_adapter::adapter::about().speaks
+            &gluetun_adapter::adapter::about()
         ),
         Vec::<String>::new()
     );

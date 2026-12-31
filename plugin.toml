@@ -85,6 +85,13 @@ shares_config = "/gluetun"
 posture       = "confined"
 upstream      = { api_key = { secret = "control-key" } }
 
+[service.offers."network.egress-guard@1"]
+operations = [
+  "forwarded",
+  "secure",
+  "up",
+]
+
 [[secret]]
 id            = "wireguard-key"
 of            = "gluetun"
