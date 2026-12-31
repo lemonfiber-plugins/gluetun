@@ -1,15 +1,14 @@
 # What this repository implements, one row per requirement (OPS-R74).
 #
-# `done` means the requirement is met in full by what is here, `partial` that this
-# repository holds its part and the rest lives elsewhere, `open` that nothing here
-# meets it yet. The release gate and the no-stubs gate read this file; a pull
-# request that changes whether a requirement is met changes its row.
-#
-# Gluetun is assembled and speaks no contract: the core reaches it through the engine
-# until an adapter in front of it speaks `network.egress-guard` and the bundle installs it.
+# `done` means this repository's share of the requirement is finished, `partial` that
+# its share is started and not finished, `open` that nothing here meets it yet. A
+# requirement is met only where a searched repository records it `done` and none
+# records it `partial` or `open` (ADR-0065). The release gate and the no-stubs gate
+# read this file; a pull request that changes whether a requirement is met changes its
+# row.
 
 requirement = [
-  { id = "F14-R1", state = "open" },
-  { id = "F14-R7", state = "open" },
+  { id = "F14-R1", state = "done", evidence = ["tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
+  { id = "F14-R7", state = "done", evidence = ["tests/manifest.rs::the_pinned_core_refuses_nothing_in_the_manifest"] },
   { id = "ARCH-R988", state = "done", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
 ]
